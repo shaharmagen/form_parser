@@ -15,6 +15,7 @@ from services.parser_service import ParserServiceError, extract_fields_from_text
 from services.ocr_service import OcrExtractionError, extract_text_from_document
 
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("azure").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="Bituach Leumi Form Extractor", layout="wide")
