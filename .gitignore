@@ -29,5 +29,5 @@ Thumbs.db
 # Local test artifacts / sample outputs
 *.local.json
 extracted_form.json
-scripts/
+tests/
 sample_data/

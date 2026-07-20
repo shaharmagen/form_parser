@@ -45,8 +45,8 @@ class Settings:
     doc_intelligence_key: str
     azure_openai_endpoint: str
     azure_openai_key: str
-    # azure_openai_api_version: str
-    # azure_openai_deployment: str
+    azure_openai_api_version: str
+    azure_openai_deployment: str
 
 
 def load_settings() -> Settings:
@@ -63,6 +63,6 @@ def load_settings() -> Settings:
         doc_intelligence_key=_require_env("AZURE_DOCUMENT_INTELLIGENCE_KEY"),
         azure_openai_endpoint=_require_env("AZURE_OPENAI_ENDPOINT"),
         azure_openai_key=_require_env("AZURE_OPENAI_KEY"),
-        # azure_openai_api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-08-01-preview"),
-        # azure_openai_deployment=_require_env("AZURE_OPENAI_DEPLOYMENT"),
+        azure_openai_api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-08-01-preview"),
+        azure_openai_deployment=_require_env("AZURE_OPENAI_DEPLOYMENT"),
     )
