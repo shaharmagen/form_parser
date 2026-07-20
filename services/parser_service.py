@@ -1,6 +1,6 @@
-"""parser_service: wraps Azure OpenAI (GPT-4o / GPT-4o-mini) for structured field extraction.
+"""parser_service: wraps Azure OpenAI model for structured field extraction.
 
-Uses the native Azure OpenAI SDK only (no LangChain), and forces strict JSON
+Uses the native Azure OpenAI SDK, and forces strict JSON
 output via response_format={"type": "json_object"} so parsing never has to
 guess at surrounding prose or markdown fences.
 """
@@ -114,8 +114,7 @@ def _parse_and_merge_with_template(raw_json_text: str) -> Dict[str, Any]:
     """Parse the model's JSON response and merge it onto the empty template.
 
     Merging onto the template guarantees every expected key is present in the
-    output even if the model omitted some, satisfying requirement #5
-    (empty string for any field not present or not extractable).
+    output even if the model omitted some.
 
     Args:
         raw_json_text: The raw JSON string returned by the model.

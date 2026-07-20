@@ -1,7 +1,4 @@
 """validation_service: rule-based validation and completeness scoring for extracted form JSON.
-
-This module has zero external dependencies (no Azure calls), so it can be
-unit-tested in isolation and reused as-is for Part 2 if needed.
 """
 
 import re

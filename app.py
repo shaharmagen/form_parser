@@ -78,7 +78,7 @@ def _run_extraction_pipeline(file_bytes: bytes) -> None:
 def main() -> None:
     """Entry point for the Streamlit app."""
     st.title("National Insurance Institute (ביטוח לאומי) Form Extractor")
-    st.caption("Upload a scanned work-injury form (PDF or JPG) in Hebrew, English, or both.")
+    st.caption("Upload a scanned work-injury form (PDF or JPG) in Hebrew or English.")
 
     uploaded_file = st.file_uploader("Upload form", type=["pdf", "jpg", "jpeg", "png"])
     if uploaded_file is None:

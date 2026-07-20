@@ -1,7 +1,4 @@
 """settings: application configuration loaded from environment variables.
-
-Keeping all Azure credentials and deployment names here (rather than scattered
-across modules) means the rest of the codebase never touches os.environ directly.
 """
 
 import os
@@ -32,7 +29,6 @@ def _require_env(var_name: str) -> str:
     if not value:
         raise ConfigurationError(
             f"Missing required environment variable '{var_name}'. "
-            f"Copy .env.example to .env and fill in your Azure credentials."
         )
     return value
 
