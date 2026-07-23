@@ -50,13 +50,20 @@ def _run_extraction_pipeline(file_bytes: bytes) -> None:
     """
     settings = load_settings()
 
-    with st.spinner("Running OCR (Azure Document Intelligence)..."):
-        ocr_text = extract_text_from_document(file_bytes, settings)
+    progress_bar = st.progress(0, text="Starting...")
 
-    with st.spinner("Extracting structured fields (Azure OpenAI)..."):
-        extracted_form = extract_fields_from_text(ocr_text, settings)
+    progress_bar.progress(10, text="Reading your document...")
+    ocr_text = extract_text_from_document(file_bytes, settings)
+    progress_bar.progress(50, text="Reading your document... done")
 
+    progress_bar.progress(55, text="Extracting information...")
+    extracted_form = extract_fields_from_text(ocr_text, settings)
+    progress_bar.progress(85, text="Extracting information... done")
+
+    progress_bar.progress(90, text="Verifying results...")
     validation_report = validate_extracted_form(extracted_form)
+    progress_bar.progress(100, text="Done")
+    progress_bar.empty()
 
     left_column, right_column = st.columns([2, 1])
     with left_column:

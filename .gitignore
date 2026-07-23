@@ -1,4 +1,4 @@
-# Secrets — never commit real Azure credentials
+# Secrets
 .env
 
 # Python
