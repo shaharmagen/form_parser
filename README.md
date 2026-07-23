@@ -13,7 +13,7 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
  
 cp .env.example .env
-# then edit .env with the Azure credentials from your assignment email
+# then edit .env with your credentials 
 ```
  
 ## Run the app

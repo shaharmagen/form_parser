@@ -18,7 +18,9 @@ logging.basicConfig(level=logging.INFO)
 logging.getLogger("azure").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
-st.set_page_config(page_title="Bituach Leumi Form Extractor", layout="wide")
+st.set_page_config(page_title="Bituach Leumi Form Extractor", 
+                   page_icon="📄",
+                   layout="wide")
 
 
 def _render_validation_report(report: ValidationReport) -> None:
